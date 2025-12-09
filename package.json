@@ -1,6 +1,5 @@
 {
-  "name": "@masonator/coolify-mcp",
-  "scope": "@masonator",
+  "name": "@iflow-mcp/coolify-mcp",
   "version": "0.2.8",
   "description": "MCP server implementation for Coolify",
   "type": "module",

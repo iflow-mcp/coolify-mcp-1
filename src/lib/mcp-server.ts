@@ -332,12 +332,15 @@ export class CoolifyMcpServer extends McpServer {
   }
 
   async connect(transport: Transport): Promise<void> {
-    log('Starting server...');
-    log('Validating connection...');
-    await this.client.validateConnection();
-    await this.initialize();
+    log('Connecting to MCP transport...');
+    if (process.env.SKIP_VALIDATION !== 'true') {
+      log('Validating connection...');
+      await this.client.validateConnection();
+      log('Connection validated successfully');
+    } else {
+      log('Skipping connection validation (test mode)');
+    }
     await super.connect(transport);
-    log('Server started successfully');
   }
 
   async list_servers(): Promise<ServerInfo[]> {

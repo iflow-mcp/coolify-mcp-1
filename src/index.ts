@@ -19,6 +19,7 @@ async function main(): Promise<void> {
   const server = new CoolifyMcpServer(config);
   const transport = new StdioServerTransport();
 
+  await server.initialize();
   await server.connect(transport);
 }
 
